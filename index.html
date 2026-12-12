@@ -1,121 +1,752 @@
 <!doctype html>
 <html lang="pt-PT">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pedro Dias · Ciência e programação</title>
-<meta name="description" content="Projetos de Pedro Dias, professor de Física, Química e Informática. Explora sensores, bases de dados e programação com exemplos práticos.">
-<style>
-*{box-sizing:border-box}
-:root{--ink:#191a18;--paper:#f8f7f1;--accent:#ff5424;--line:#cecec6}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px Arial,Helvetica,sans-serif}
-main,header,footer{width:min(1160px,90%);margin:auto}
-a{color:inherit;text-decoration:none}
-button,input{cursor:pointer}
-button{color:inherit;background:none;border:0;font:inherit}
-header,nav,.row,footer,.controls,.brand,.cta,.tabs{display:flex;align-items:center;gap:24px}
-header,footer,.row,.controls{justify-content:space-between}
-header{height:88px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
-.brand{font-size:20px;letter-spacing:-.8px;gap:10px}
-nav a:hover,footer a:hover{color:#bd3610}
-nav a:last-child,.cta{border:1px solid;border-radius:32px;padding:12px 20px}
-.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:clamp(54px,7vw,100px) 0}
-.mono,small,.tags,output{font: bold 12px 'Courier New',monospace;letter-spacing:1px;text-transform:uppercase}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:9px}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(60px,8.35vw,108px);letter-spacing:-.083em;line-height:1;margin:24px 0}
-em{font-style:normal;color:var(--accent)}
-p{line-height:1.55;color:#53544e}
-.hero p{font-size:clamp(18px,1.55vw,22px);max-width:460px;letter-spacing:-.5px}
-.cta{display:inline-flex;background:var(--ink);color:white;margin-top:32px;font-size:16px;font-weight:bold;padding:16px 23px}
-.cta:hover{background:#393a35}
-.cta span{color:#ff774e;font-size:21px}
-.scope{background:#20211f;color:#fafaf5;border-radius:22px;padding:24px;box-shadow:0 6px 0 #11120f,0 20px 27px -19px #15160f66;min-width:0}
-.scope .row{padding:0 3px 19px}
-.scope small{color:#b4b6ac}
-.screen{background:#101310;border:1px solid #444740;border-radius:10px;overflow:hidden;position:relative}
-canvas{display:block;width:100%;aspect-ratio:2.22}
-output,.scale{position:absolute;color:#ff8259;top:15px;left:16px;letter-spacing:.5px;text-transform:none}
-.scale{left:auto;right:16px;color:#a6aba1;font:12px monospace}
-.controls{margin-top:20px;gap:14px}
-.tabs{gap:5px}
-.tabs button{display:grid;place-items:center;border-radius:7px;background:#383a36;width:46px;height:36px}
-.tabs button[aria-pressed=true]{background:var(--accent);color:black}
-input{accent-color:var(--accent);width:100%;min-width:40px}
-.controls label{margin-left:auto;font:12px monospace;color:#ccc}
-#projetos{border-top:1px solid var(--line);padding:43px 0 70px}
-h2{font-size:clamp(32px,3.8vw,52px);letter-spacing:-.065em}
-.filters{display:flex;gap:5px;flex-wrap:wrap}
-.filters button{border-radius:24px;font-size:14px;padding:10px 15px;border:1px solid var(--line)}
-.filters button[aria-pressed=true]{background:var(--ink);color:white}
-button:hover{outline:2px solid #ff754c;outline-offset:1px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
-article{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fffefa;transition:transform .2s}
-article:hover{transform:translateY(-4px)}
-.art{height:165px;display:grid;place-items:center;position:relative;background-image:radial-gradient(#0002 .8px,transparent 1px);background-size:13px 13px}
-.art small{position:absolute;left:16px;top:16px}
-.art svg{width:150px;height:142px}
-.info{padding:22px}
-h3{font-size:25px;letter-spacing:-1px;margin-bottom:12px}
-h3 span{float:right}
-.info p{font-size:16px}
-footer{padding:30px 0;border-top:1px solid var(--line);font-size:15px}
-@media(max-width:940px){.hero{grid-template-columns:1fr;gap:42px}.hero p{max-width:590px}.scope{max-width:620px;width:100%}.grid{grid-template-columns:1fr 1fr}#projetos .row{align-items:start;flex-direction:column}h1{font-size:12vw}}
-@media(max-width:620px){.grid{grid-template-columns:1fr}nav a:first-child{display:none}header{height:72px}.scope{padding:14px}.tabs button{width:36px}.controls{gap:8px}.controls label{display:none}.filters button{padding:9px 11px;font-size:13px}.scope small,.scope .mono{font-size:10px}h1{font-size:16vw}.hero{padding:48px 0}.scale,output{top:9px;font-size:10px}canvas{aspect-ratio:1.75}.brand{font-size:17px}.info{padding:19px}}
-</style>
-<header><a class="brand" href="#"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M1 17H9L15 3L23 29L30 10L34 17H40" fill="none" stroke="#ff5424" stroke-width="4" stroke-linejoin="round"/></svg>Pedro Dias</a><nav><a href="#projetos">Projetos</a><a href="https://github.com/jpedrodias">GitHub <svg width="13" height="13" viewBox="0 0 14 14"><path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></nav></header>
-<main>
-<section class="hero">
-<div><div class="mono"><i class="dot"></i>@jpedrodias &nbsp; / &nbsp; Portugal</div>
-<h1>Pedro Dias<em>.</em></h1>
-<p>Professor de Física, Química e Informática. Crio projetos para aprender a programar, experimentar com sensores e explorar dados.</p>
-<a class="cta" href="#projetos">Explorar projetos <span>↓</span></a></div>
-<div class="scope" role="group" aria-label="Simulador de osciloscópio">
-<div class="row"><b class="mono"><i class="dot"></i>Osciloscópio</b><small>PD–01 &nbsp; / &nbsp; CH 1</small></div>
-<div class="screen"><canvas aria-label="Gráfico da onda selecionada"></canvas><output for="freq">3.0 Hz</output><span class="scale">100 ms/div</span></div>
-<div class="controls"><div class="tabs">
-<button aria-label="Sinusoidal" title="Sinusoidal" aria-pressed="true"><svg width="24" height="20"><path d="M1 10Q6 -6 12 10T23 10" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
-<button aria-label="Quadrada" title="Quadrada" aria-pressed="false"><svg width="24" height="20"><path d="M1 16V4H12V16H23V4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
-<button aria-label="Triangular" title="Triangular" aria-pressed="false"><svg width="24" height="20"><path d="M1 10L6 3L17 17L23 10" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
-</div><label for="freq">Hz</label><input id="freq" aria-label="Frequência em hertz" type="range" min="0.5" max="8" step=".1" value="3" style="max-width:40%"></div>
-</div></section>
-<section id="projetos"><div class="row"><h2>Projetos em destaque</h2><div class="filters"><button aria-pressed="true">Todos</button><button aria-pressed="false">Ensino</button><button aria-pressed="false">Hardware</button><button aria-pressed="false">Ferramentas</button></div></div>
-<div class="grid">
-<article data-cat="Hardware"><a href="https://github.com/jpedrodias/MicroPython"><div class="art" style="background-color:#ff9169"><small>01 /</small><svg aria-hidden="true" viewBox="0 0 150 142" stroke="#191a18" stroke-width="3" stroke-linejoin="round" fill="none"><g transform="rotate(-18 75 70)"><rect x="34" y="23" width="82" height="100" rx="8" fill="#222"/><rect x="50" y="37" width="50" height="49" fill="#ffb799"/><path d="M65 37V22H85V37M61 94H89V115H61Z" fill="white"/><circle cx="42" cy="34" r="3" fill="white"/><circle cx="42" cy="45" r="3" fill="white"/><circle cx="42" cy="56" r="3" fill="white"/><circle cx="42" cy="67" r="3" fill="white"/><circle cx="42" cy="78" r="3" fill="white"/><circle cx="42" cy="89" r="3" fill="white"/><circle cx="42" cy="100" r="3" fill="white"/><circle cx="42" cy="111" r="3" fill="white"/><circle cx="108" cy="34" r="3" fill="white"/><circle cx="108" cy="45" r="3" fill="white"/><circle cx="108" cy="56" r="3" fill="white"/><circle cx="108" cy="67" r="3" fill="white"/><circle cx="108" cy="78" r="3" fill="white"/><circle cx="108" cy="89" r="3" fill="white"/><circle cx="108" cy="100" r="3" fill="white"/><circle cx="108" cy="111" r="3" fill="white"/><path d="M60 52H90M60 60H80M60 68H88"/></g></svg></div><div class="info"><h3><span><svg width="13" height="13" viewBox="0 0 14 14"><path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>MicroPython</h3><p>Liga sensores, controla um robô e envia dados por MQTT com exemplos em MicroPython.</p></div></a></article>
-<article data-cat="Ensino"><a href="https://github.com/jpedrodias/SQLab"><div class="art" style="background-color:#b6b1f8"><small>02 /</small><svg aria-hidden="true" viewBox="0 0 150 142" stroke="#191a18" stroke-width="3" stroke-linejoin="round" fill="none"><path d="M26 87v21a49 17 0 0 0 98 0v-21" fill="#dbd9ff"/><ellipse cx="75" cy="87" rx="49" ry="17" fill="#faf8ff"/><circle cx="44" cy="109" r="3" fill="#111"/><path d="M26 60v21a49 17 0 0 0 98 0v-21" fill="#dbd9ff"/><ellipse cx="75" cy="60" rx="49" ry="17" fill="#faf8ff"/><circle cx="44" cy="82" r="3" fill="#111"/><path d="M26 33v21a49 17 0 0 0 98 0v-21" fill="#dbd9ff"/><ellipse cx="75" cy="33" rx="49" ry="17" fill="#faf8ff"/><circle cx="44" cy="55" r="3" fill="#111"/></svg></div><div class="info"><h3><span><svg width="13" height="13" viewBox="0 0 14 14"><path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>SQLab</h3><p>Monta um laboratório de bases de dados com Docker e experimenta consultas SQL em Jupyter.</p></div></a></article>
-<article data-cat="Ensino"><a href="https://github.com/jpedrodias/FundamentosPython"><div class="art" style="background-color:#deec81"><small>03 /</small><svg aria-hidden="true" viewBox="0 0 150 142" stroke="#191a18" stroke-width="3" stroke-linejoin="round" fill="none"><g transform="rotate(8 75 70)"><rect x="20" y="29" width="116" height="94" rx="9" fill="#222"/><rect x="14" y="22" width="116" height="94" rx="9" fill="#faffde"/><path d="M14 43H130M24 33H29M35 33H40M46 33H51M53 65L38 79L53 92M89 65L104 79L89 92M77 58L65 99" stroke-width="4"/></g></svg></div><div class="info"><h3><span><svg width="13" height="13" viewBox="0 0 14 14"><path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>Fundamentos de Python</h3><p>Aprende Python ao teu ritmo com 16 fichas de trabalho, um bloco de notas Jupyter e exercícios de avaliação.</p></div></a></article>
-<article data-cat="Ensino"><a href="https://github.com/jpedrodias/CppLab"><div class="art" style="background-color:#9ad7c6"><small>04 /</small><svg aria-hidden="true" viewBox="0 0 150 142" stroke="#191a18" stroke-width="3" stroke-linejoin="round" fill="none"><path d="M75 10L128 40V102L75 132L22 102V40Z" fill="#dcfff6"/><text x="75" y="82" text-anchor="middle" font-family="monospace" font-size="32">C++</text></svg></div><div class="info"><h3><span><svg width="13" height="13" viewBox="0 0 14 14"><path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>CppLab</h3><p>Configura um ambiente de desenvolvimento para C e C++ no VS Code com Dev Containers.</p></div></a></article>
-<article data-cat="Ferramentas"><a href="https://github.com/jpedrodias/EditorAnexosPDF"><div class="art" style="background-color:#f6c4d2"><small>05 /</small><svg aria-hidden="true" viewBox="0 0 150 142" stroke="#191a18" stroke-width="3" stroke-linejoin="round" fill="none"><rect x="28" y="30" width="75" height="98" fill="#222"/><path d="M43 15H95L119 39V112H43ZM95 15V39H119" fill="white"/><path d="M56 59H105M56 71H105M56 83H92"/></svg></div><div class="info"><h3><span><svg width="13" height="13" viewBox="0 0 14 14"><path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>Editor de anexos PDF</h3><p>Incorpora um ficheiro PDF noutro documento, diretamente no computador e sem ligação à Internet.</p></div></a></article>
-<article data-cat="Ferramentas"><a href="https://github.com/jpedrodias/ProxmoxThinClient"><div class="art" style="background-color:#9ac6fc"><small>06 /</small><svg aria-hidden="true" viewBox="0 0 150 142" stroke="#191a18" stroke-width="3" stroke-linejoin="round" fill="none"><rect x="15" y="24" width="120" height="83" rx="8" fill="#eff7ff"/><rect x="23" y="32" width="104" height="63" fill="#222"/><path d="M75 107V121M48 121H102"/><path d="M41 49L56 63L41 77M64 77H88" stroke="white"/></svg></div><div class="info"><h3><span><svg width="13" height="13" viewBox="0 0 14 14"><path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>Proxmox Thin Client</h3><p>Usa este script para ligar um terminal a uma máquina virtual Proxmox através do protocolo SPICE.</p></div></a></article>
-</div></section></main>
-<footer><b>Pedro Dias</b><a href="https://github.com/jpedrodias?tab=repositories">Todos os repositórios <svg width="13" height="13" viewBox="0 0 14 14"><path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></footer>
-<script>
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),slider=document.querySelector('#freq');
-let mode=0;
-function draw(){
- const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio;
- canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);
- for(let i=0;i<=10;i++){
- ctx.fillStyle=i===5?'#596056':'#293028';
- ctx.fillRect(i*w/10,0,1,h);ctx.fillRect(0,i*h/10,w,1);
- }
- for(let i=0;i<100;i++){ctx.fillRect(i*w/100,h/2-2,1,5);ctx.fillRect(w/2-2,i*h/100,5,1)}
- const f=Number(slider.value);
- document.querySelector('output').textContent=f.toFixed(1).replace('.',',')+' Hz';
- ctx.beginPath();
- for(let x=0;x<=w;x+=.5){
- const a=Math.sin(2*Math.PI*f*x/w),y=[a,a>=0?1:-1,2*Math.asin(a)/Math.PI][mode];
- ctx.lineTo(x,h*(.5-.29*y));
- }
- ctx.strokeStyle='#ff5819';ctx.shadowColor='#ff4900';ctx.shadowBlur=15;ctx.lineWidth=4;ctx.stroke();
- ctx.shadowBlur=5;ctx.strokeStyle='#ffb084';ctx.lineWidth=1.6;ctx.stroke();
-}
-slider.oninput=draw;window.onresize=draw;draw();
-for(const group of document.querySelectorAll('.filters,.tabs')){
- const buttons=[...group.children];
- buttons.forEach((b,i)=>b.onclick=()=>{
- buttons.forEach(t=>t.setAttribute('aria-pressed',t===b));
- if(group.className==='tabs'){mode=i;draw()}
- else document.querySelectorAll('article').forEach(a=>a.hidden=i!==0&&a.dataset.cat!==b.textContent);
- });
-}
-</script></html>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pedro Dias · Ciência e programação</title>
+    <meta name="description" content="Projetos de Pedro Dias, professor de Física, Química e Informática. Explora sensores, bases de dados e programação com exemplos práticos.">
+
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        :root {
+            --ink: #191a18;
+            --paper: #f8f7f1;
+            --accent: #ff5424;
+            --line: #cecec6
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 17px Arial, Helvetica, sans-serif
+        }
+
+        main, header, footer {
+            width: min(1160px, 90%);
+            margin: auto
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button, input {
+            cursor: pointer
+        }
+
+        button {
+            color: inherit;
+            background: none;
+            border: 0;
+            font: inherit
+        }
+
+        header, nav, .row, footer, .controls, .brand, .cta, .tabs {
+            display: flex;
+            align-items: center;
+            gap: 24px
+        }
+
+        header, footer, .row, .controls {
+            justify-content: space-between
+        }
+
+        header {
+            height: 88px;
+            border-bottom: 1px solid var(--line);
+            font-size: 15px;
+            font-weight: 600
+        }
+
+        .brand {
+            font-size: 20px;
+            letter-spacing: -.8px;
+            gap: 10px
+        }
+
+        nav a:hover, footer a:hover {
+            color: #bd3610
+        }
+
+        nav a:last-child, .cta {
+            border: 1px solid;
+            border-radius: 32px;
+            padding: 12px 20px
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 5%;
+            padding: clamp(54px, 7vw, 100px) 0
+        }
+
+        .mono, small, .tags, output {
+            font: bold 12px 'Courier New', monospace;
+            letter-spacing: 1px;
+            text-transform: uppercase
+        }
+
+        .dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin-right: 9px
+        }
+
+        h1, h2, h3, p {
+            margin: 0
+        }
+
+        h1 {
+            font-size: clamp(60px, 8.35vw, 108px);
+            letter-spacing: -.083em;
+            line-height: 1;
+            margin: 24px 0
+        }
+
+        em {
+            font-style: normal;
+            color: var(--accent)
+        }
+
+        p {
+            line-height: 1.55;
+            color: #53544e
+        }
+
+        .hero p {
+            font-size: clamp(18px, 1.55vw, 22px);
+            max-width: 460px;
+            letter-spacing: -.5px
+        }
+
+        .cta {
+            display: inline-flex;
+            background: var(--ink);
+            color: white;
+            margin-top: 32px;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 16px 23px
+        }
+
+        .cta:hover {
+            background: #393a35
+        }
+
+        .cta span {
+            color: #ff774e;
+            font-size: 21px
+        }
+
+        .scope {
+            background: #20211f;
+            color: #fafaf5;
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 6px 0 #11120f, 0 20px 27px -19px #15160f66;
+            min-width: 0
+        }
+
+        .scope .row {
+            padding: 0 3px 19px
+        }
+
+        .scope small {
+            color: #b4b6ac
+        }
+
+        .screen {
+            background: #101310;
+            border: 1px solid #444740;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            aspect-ratio: 2.22
+        }
+
+        output, .scale {
+            position: absolute;
+            color: #ff8259;
+            top: 15px;
+            left: 16px;
+            letter-spacing: .5px;
+            text-transform: none
+        }
+
+        .scale {
+            left: auto;
+            right: 16px;
+            color: #a6aba1;
+            font: 12px monospace
+        }
+
+        .controls {
+            margin-top: 20px;
+            gap: 14px
+        }
+
+        .tabs {
+            gap: 5px
+        }
+
+        .tabs button {
+            display: grid;
+            place-items: center;
+            border-radius: 7px;
+            background: #383a36;
+            width: 46px;
+            height: 36px
+        }
+
+        .tabs button[aria-pressed=true] {
+            background: var(--accent);
+            color: black
+        }
+
+        input {
+            accent-color: var(--accent);
+            width: 100%;
+            min-width: 40px
+        }
+
+        .controls label {
+            margin-left: auto;
+            font: 12px monospace;
+            color: #ccc
+        }
+
+        #projetos {
+            border-top: 1px solid var(--line);
+            padding: 43px 0 70px
+        }
+
+        h2 {
+            font-size: clamp(32px, 3.8vw, 52px);
+            letter-spacing: -.065em
+        }
+
+        .filters {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap
+        }
+
+        .filters button {
+            border-radius: 24px;
+            font-size: 14px;
+            padding: 10px 15px;
+            border: 1px solid var(--line)
+        }
+
+        .filters button[aria-pressed=true] {
+            background: var(--ink);
+            color: white
+        }
+
+        button:hover {
+            outline: 2px solid #ff754c;
+            outline-offset: 1px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 32px
+        }
+
+        article {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fffefa;
+            transition: transform .2s
+        }
+
+        article:hover {
+            transform: translateY(-4px)
+        }
+
+        .art {
+            height: 165px;
+            display: grid;
+            place-items: center;
+            position: relative;
+            background-image: radial-gradient(#0002 .8px, transparent 1px);
+            background-size: 13px 13px
+        }
+
+        .art small {
+            position: absolute;
+            left: 16px;
+            top: 16px
+        }
+
+        .art svg {
+            width: 150px;
+            height: 142px
+        }
+
+        .info {
+            padding: 22px
+        }
+
+        h3 {
+            font-size: 25px;
+            letter-spacing: -1px;
+            margin-bottom: 12px
+        }
+
+        h3 span {
+            float: right
+        }
+
+        .info p {
+            font-size: 16px
+        }
+
+        footer {
+            padding: 30px 0;
+            border-top: 1px solid var(--line);
+            font-size: 15px
+        }
+
+        @media (max-width: 940px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 42px
+            }
+
+            .hero p {
+                max-width: 590px
+            }
+
+            .scope {
+                max-width: 620px;
+                width: 100%
+            }
+
+            .grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            #projetos .row {
+                align-items: start;
+                flex-direction: column
+            }
+
+            h1 {
+                font-size: 12vw
+            }
+        }
+
+        @media (max-width: 620px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            nav a:first-child {
+                display: none
+            }
+
+            header {
+                height: 72px
+            }
+
+            .scope {
+                padding: 14px
+            }
+
+            .tabs button {
+                width: 36px
+            }
+
+            .controls {
+                gap: 8px
+            }
+
+            .controls label {
+                display: none
+            }
+
+            .filters button {
+                padding: 9px 11px;
+                font-size: 13px
+            }
+
+            .scope small, .scope .mono {
+                font-size: 10px
+            }
+
+            h1 {
+                font-size: 16vw
+            }
+
+            .hero {
+                padding: 48px 0
+            }
+
+            .scale, output {
+                top: 9px;
+                font-size: 10px
+            }
+
+            canvas {
+                aspect-ratio: 1.75
+            }
+
+            .brand {
+                font-size: 17px
+            }
+
+            .info {
+                padding: 19px
+            }
+        }
+    </style>
+
+    <header>
+        <a class="brand" href="#">
+            <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true">
+                <path d="M1 17H9L15 3L23 29L30 10L34 17H40" fill="none" stroke="#ff5424" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+            Pedro Dias
+        </a>
+        <nav>
+            <a href="#projetos">Projetos</a>
+            <a href="https://github.com/jpedrodias">
+                GitHub
+                <svg width="13" height="13" viewBox="0 0 14 14">
+                    <path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div>
+                <div class="mono"><i class="dot"></i>@jpedrodias &nbsp; / &nbsp; Portugal</div>
+                <h1>Pedro Dias<em>.</em></h1>
+                <p>Professor de Física, Química e Informática. Crio projetos para aprender a programar, experimentar com sensores e explorar dados.</p>
+                <a class="cta" href="#projetos">Explorar projetos <span>↓</span></a>
+            </div>
+
+            <div class="scope" role="group" aria-label="Simulador de osciloscópio">
+                <div class="row">
+                    <b class="mono"><i class="dot"></i>Osciloscópio</b>
+                    <small>PD–01 &nbsp; / &nbsp; CH 1</small>
+                </div>
+
+                <div class="screen">
+                    <canvas aria-label="Gráfico da onda selecionada">
+                    </canvas>
+                    <output for="freq">3.0 Hz</output>
+                    <span class="scale">100 ms/div</span>
+                </div>
+
+                <div class="controls">
+                    <div class="tabs">
+                        <button aria-label="Sinusoidal" title="Sinusoidal" aria-pressed="true">
+                            <svg width="24" height="20">
+                                <path d="M1 10Q6 -6 12 10T23 10" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </button>
+                        <button aria-label="Quadrada" title="Quadrada" aria-pressed="false">
+                            <svg width="24" height="20">
+                                <path d="M1 16V4H12V16H23V4" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </button>
+                        <button aria-label="Triangular" title="Triangular" aria-pressed="false">
+                            <svg width="24" height="20">
+                                <path d="M1 10L6 3L17 17L23 10" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <label for="freq">Hz</label>
+                    <input id="freq" aria-label="Frequência em hertz" type="range" min="0.5" max="8" step=".1" value="3" style="max-width:40%">
+                </div>
+            </div>
+        </section>
+
+        <section id="projetos">
+            <div class="row">
+                <h2>
+                    Projetos em destaque
+                </h2>
+                <div class="filters">
+                    <button aria-pressed="true">Todos</button>
+                    <button aria-pressed="false">Ensino</button>
+                    <button aria-pressed="false">Hardware</button>
+                    <button aria-pressed="false">Ferramentas</button>
+                </div>
+            </div>
+            <div class="grid">
+
+                <article data-cat="Hardware">
+                    <a href="https://github.com/jpedrodias/MicroPython">
+                        <div class="art" style="background-color:#ff9169">
+                            <small>01 /</small>
+                            <svg aria-hidden="true" viewBox="0 0 150 142" stroke="#191a18" stroke-width="3" stroke-linejoin="round" fill="none">
+                                <g transform="rotate(-18 75 70)">
+                                    <rect x="34" y="23" width="82" height="100" rx="8" fill="#222"/>
+                                    <rect x="50" y="37" width="50" height="49" fill="#ffb799"/>
+                                    <path d="M65 37V22H85V37M61 94H89V115H61Z" fill="white"/>
+                                    <circle cx="42" cy="34" r="3" fill="white"/>
+                                    <circle cx="42" cy="45" r="3" fill="white"/>
+                                    <circle cx="42" cy="56" r="3" fill="white"/>
+                                    <circle cx="42" cy="67" r="3" fill="white"/>
+                                    <circle cx="42" cy="78" r="3" fill="white"/>
+                                    <circle cx="42" cy="89" r="3" fill="white"/>
+                                    <circle cx="42" cy="100" r="3" fill="white"/>
+                                    <circle cx="42" cy="111" r="3" fill="white"/>
+                                    <circle cx="108" cy="34" r="3" fill="white"/>
+                                    <circle cx="108" cy="45" r="3" fill="white"/>
+                                    <circle cx="108" cy="56" r="3" fill="white"/>
+                                    <circle cx="108" cy="67" r="3" fill="white"/>
+                                    <circle cx="108" cy="78" r="3" fill="white"/>
+                                    <circle cx="108" cy="89" r="3" fill="white"/>
+                                    <circle cx="108" cy="100" r="3" fill="white"/>
+                                    <circle cx="108" cy="111" r="3" fill="white"/>
+                                    <path d="M60 52H90M60 60H80M60 68H88"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="info">
+                            <h3>
+                                <span>
+                                    <svg width="13" height="13" viewBox="0 0 14 14">
+                                        <path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </span>
+                                MicroPython
+                            </h3>
+                            <p>Liga sensores, controla um robô e envia dados por MQTT com exemplos em MicroPython.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article data-cat="Ensino">
+                    <a href="https://github.com/jpedrodias/SQLab">
+                        <div class="art" style="background-color:#b6b1f8">
+                            <small>02 /</small>
+                            <svg aria-hidden="true" viewBox="0 0 150 142" stroke="#191a18" stroke-width="3" stroke-linejoin="round" fill="none">
+                                <path d="M26 87v21a49 17 0 0 0 98 0v-21" fill="#dbd9ff"/>
+                                <ellipse cx="75" cy="87" rx="49" ry="17" fill="#faf8ff"/>
+                                <circle cx="44" cy="109" r="3" fill="#111"/>
+                                <path d="M26 60v21a49 17 0 0 0 98 0v-21" fill="#dbd9ff"/>
+                                <ellipse cx="75" cy="60" rx="49" ry="17" fill="#faf8ff"/>
+                                <circle cx="44" cy="82" r="3" fill="#111"/>
+                                <path d="M26 33v21a49 17 0 0 0 98 0v-21" fill="#dbd9ff"/>
+                                <ellipse cx="75" cy="33" rx="49" ry="17" fill="#faf8ff"/>
+                                <circle cx="44" cy="55" r="3" fill="#111"/>
+                            </svg>
+                        </div>
+                        <div class="info">
+                            <h3>
+                                <span>
+                                    <svg width="13" height="13" viewBox="0 0 14 14">
+                                        <path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </span>
+                                SQLab
+                            </h3>
+                            <p>Monta um laboratório de bases de dados com Docker e experimenta consultas SQL em Jupyter.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article data-cat="Ensino">
+                    <a href="https://github.com/jpedrodias/FundamentosPython">
+                        <div class="art" style="background-color:#deec81">
+                            <small>03 /</small>
+                            <svg aria-hidden="true" viewBox="0 0 150 142" stroke="#191a18" stroke-width="3" stroke-linejoin="round" fill="none">
+                                <g transform="rotate(8 75 70)">
+                                    <rect x="20" y="29" width="116" height="94" rx="9" fill="#222"/>
+                                    <rect x="14" y="22" width="116" height="94" rx="9" fill="#faffde"/>
+                                    <path d="M14 43H130M24 33H29M35 33H40M46 33H51M53 65L38 79L53 92M89 65L104 79L89 92M77 58L65 99" stroke-width="4"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="info">
+                            <h3>
+                                <span>
+                                    <svg width="13" height="13" viewBox="0 0 14 14">
+                                        <path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </span>
+                                Fundamentos de Python
+                            </h3>
+                            <p>Aprende Python ao teu ritmo com 16 fichas de trabalho, um bloco de notas Jupyter e exercícios de avaliação.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article data-cat="Ensino">
+                    <a href="https://github.com/jpedrodias/CppLab">
+                        <div class="art" style="background-color:#9ad7c6">
+                            <small>04 /</small>
+                            <svg aria-hidden="true" viewBox="0 0 150 142" stroke="#191a18" stroke-width="3" stroke-linejoin="round" fill="none">
+                                <path d="M75 10L128 40V102L75 132L22 102V40Z" fill="#dcfff6"/>
+                                <text x="75" y="82" text-anchor="middle" font-family="monospace" font-size="32">
+                                    C++
+                                </text>
+                            </svg>
+                        </div>
+                        <div class="info">
+                            <h3>
+                                <span>
+                                    <svg width="13" height="13" viewBox="0 0 14 14">
+                                        <path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </span>
+                                CppLab
+                            </h3>
+                            <p>Configura um ambiente de desenvolvimento para C e C++ no VS Code com Dev Containers.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article data-cat="Ferramentas">
+                    <a href="https://github.com/jpedrodias/EditorAnexosPDF">
+                        <div class="art" style="background-color:#f6c4d2">
+                            <small>05 /</small>
+                            <svg aria-hidden="true" viewBox="0 0 150 142" stroke="#191a18" stroke-width="3" stroke-linejoin="round" fill="none">
+                                <rect x="28" y="30" width="75" height="98" fill="#222"/>
+                                <path d="M43 15H95L119 39V112H43ZM95 15V39H119" fill="white"/>
+                                <path d="M56 59H105M56 71H105M56 83H92"/>
+                            </svg>
+                        </div>
+                        <div class="info">
+                            <h3>
+                                <span>
+                                    <svg width="13" height="13" viewBox="0 0 14 14">
+                                        <path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </span>
+                                Editor de anexos PDF
+                            </h3>
+                            <p>Incorpora um ficheiro PDF noutro documento, diretamente no computador e sem ligação à Internet.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article data-cat="Ferramentas">
+                    <a href="https://github.com/jpedrodias/ProxmoxThinClient">
+                        <div class="art" style="background-color:#9ac6fc">
+                            <small>06 /</small>
+                            <svg aria-hidden="true" viewBox="0 0 150 142" stroke="#191a18" stroke-width="3" stroke-linejoin="round" fill="none">
+                                <rect x="15" y="24" width="120" height="83" rx="8" fill="#eff7ff"/>
+                                <rect x="23" y="32" width="104" height="63" fill="#222"/>
+                                <path d="M75 107V121M48 121H102"/>
+                                <path d="M41 49L56 63L41 77M64 77H88" stroke="white"/>
+                            </svg>
+                        </div>
+                        <div class="info">
+                            <h3>
+                                <span>
+                                    <svg width="13" height="13" viewBox="0 0 14 14">
+                                        <path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </span>
+                                Proxmox Thin Client
+                            </h3>
+                            <p>Usa este script para ligar um terminal a uma máquina virtual Proxmox através do protocolo SPICE.</p>
+                        </div>
+                    </a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <b>Pedro Dias</b>
+        <a href="https://github.com/jpedrodias?tab=repositories">
+            Todos os repositórios
+            <svg width="13" height="13" viewBox="0 0 14 14">
+                <path d="M1 13L13 1M2 1H13V12" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </a>
+    </footer>
+
+    <script>
+        const canvas = document.querySelector('canvas'),
+            ctx = canvas.getContext('2d'),
+            slider = document.querySelector('#freq');
+        let mode = 0;
+
+        function draw() {
+            const w = canvas.clientWidth, h = canvas.clientHeight, d = devicePixelRatio;
+            canvas.width = w * d;
+            canvas.height = h * d;
+            ctx.scale(d, d);
+
+            for (let i = 0; i <= 10; i++) {
+                ctx.fillStyle = i === 5 ? '#596056' : '#293028';
+                ctx.fillRect(i * w / 10, 0, 1, h);
+                ctx.fillRect(0, i * h / 10, w, 1);
+            }
+
+            for (let i = 0; i < 100; i++) {
+                ctx.fillRect(i * w / 100, h / 2 - 2, 1, 5);
+                ctx.fillRect(w / 2 - 2, i * h / 100, 5, 1)
+            }
+
+            const f = Number(slider.value);
+            document.querySelector('output').textContent = f.toFixed(1).replace('.', ',') + ' Hz';
+
+            ctx.beginPath();
+
+            for (let x = 0; x <= w; x += .5) {
+                const a = Math.sin(2 * Math.PI * f * x / w),
+                    y = [a, a >= 0 ? 1 : -1, 2 * Math.asin(a) / Math.PI][mode];
+                ctx.lineTo(x, h * (.5 - .29 * y));
+            }
+
+            ctx.strokeStyle = '#ff5819';
+            ctx.shadowColor = '#ff4900';
+            ctx.shadowBlur = 15;
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            ctx.shadowBlur = 5;
+            ctx.strokeStyle = '#ffb084';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+        }
+
+        slider.oninput = draw;
+        window.onresize = draw;
+        draw();
+
+        for (const group of document.querySelectorAll('.filters,.tabs')) {
+            const buttons = [...group.children];
+
+            buttons.forEach((b, i) => b.onclick = () => {
+                buttons.forEach(t => t.setAttribute('aria-pressed', t === b));
+                if (group.className === 'tabs') {
+                    mode = i;
+                    draw()
+                }
+                else
+                    document.querySelectorAll('article').forEach(a =>
+                        a.hidden = i !== 0 && a.dataset.cat !== b.textContent);
+            });
+        }
+    </script>
+</html>
